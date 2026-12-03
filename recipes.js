@@ -1,0 +1,42 @@
+// ================= RESEP MAKANAN SEHAT =================
+// Foto: Unsplash (lisensi Unsplash – boleh dipakai gratis, termasuk komersial). Nilai gizi = perkiraan per porsi.
+const U = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=80`;
+const RECIPES = [
+  { id: "r1", name: "Overnight Oat Chia & Buah", meal: "Sarapan", time: 10, serve: 1, kcal: 340, protein: 12, carb: 48, fat: 11,
+    img: U("1638813133218-4367bd8123f6"), allergens: ["Susu", "Kacang"],
+    desc: "Sarapan tanpa masak, siapkan malam sebelumnya dan langsung santap pagi hari.",
+    ing: ["40 g oat", "1 sdm chia seed", "150 ml susu rendah lemak", "1/2 pisang, iris", "Beberapa buah raspberry/stroberi", "1 sdm kacang almond cincang", "1 sdt madu (opsional)"],
+    steps: ["Campur oat, chia seed, dan susu di wadah bertutup.", "Simpan di kulkas minimal 6 jam atau semalaman.", "Pagi hari, aduk lalu beri topping pisang, berry, dan almond.", "Tambahkan madu bila suka manis."] },
+  { id: "r2", name: "Roti Gandum Alpukat & Telur", meal: "Sarapan", time: 12, serve: 1, kcal: 360, protein: 15, carb: 30, fat: 20,
+    img: U("1769311732020-f1c2243ad1ff"), allergens: ["Telur", "Gandum"],
+    desc: "Lemak baik dari alpukat dan protein telur bikin kenyang lebih lama.",
+    ing: ["1 lembar roti gandum utuh", "1/2 buah alpukat matang", "1 butir telur", "Sejumput garam & lada", "Serpihan cabai kering", "Microgreens/selada secukupnya"],
+    steps: ["Panggang roti hingga renyah.", "Iris tipis alpukat, susun di atas roti, beri garam dan lada.", "Masak telur dadar tipis atau ceplok dengan sedikit minyak.", "Letakkan telur di atas alpukat, taburi cabai kering dan microgreens."] },
+  { id: "r3", name: "Salad Ayam Panggang", meal: "Makan siang", time: 25, serve: 2, kcal: 420, protein: 35, carb: 22, fat: 20,
+    img: U("1690573313202-4493a7d02e9c"), allergens: ["Susu", "Gandum"],
+    desc: "Salad segar tinggi protein dengan dada ayam panggang dan sayuran warna-warni.",
+    ing: ["250 g dada ayam fillet", "1 sdm minyak zaitun", "Selada romaine secukupnya", "8 tomat ceri, belah dua", "1/2 timun & 1/2 paprika merah", "Beberapa buah zaitun hitam", "2 sdm keju parmesan serut & crouton", "Air jeruk lemon, garam, lada"],
+    steps: ["Bumbui ayam dengan garam, lada, dan minyak zaitun, diamkan 10 menit.", "Panggang di teflon 5–6 menit tiap sisi hingga matang, iris.", "Tata selada, tomat, timun, paprika, dan zaitun di mangkuk.", "Tambahkan ayam, keju, crouton, lalu siram perasan lemon."] },
+  { id: "r4", name: "Power Bowl Tahu & Sayur", meal: "Makan siang", time: 20, serve: 1, kcal: 450, protein: 24, carb: 40, fat: 20,
+    img: U("1546069901-ba9599a7e63c"), allergens: ["Kedelai", "Telur"],
+    desc: "Bowl berwarna dengan protein nabati dari tahu dan edamame.",
+    ing: ["150 g tahu putih, potong dadu", "50 g edamame kupas", "3 butir telur puyuh rebus", "3 sdm jagung manis", "Tomat ceri, timun, kol ungu", "Selada secukupnya", "1 sdt minyak wijen, garam, lada, cabai bubuk"],
+    steps: ["Panggang tahu dengan sedikit minyak hingga kecokelatan, bumbui garam & cabai bubuk.", "Rebus edamame dan jagung 3 menit, tiriskan.", "Tata semua bahan di mangkuk berdasarkan warna.", "Siram sedikit minyak wijen sebelum disajikan."] },
+  { id: "r5", name: "Rice Bowl Ayam & Buncis", meal: "Makan malam", time: 30, serve: 2, kcal: 520, protein: 32, carb: 58, fat: 16,
+    img: U("1625540002162-00320b5c6b63"), allergens: ["Kedelai"],
+    desc: "Makan malam mengenyangkan dengan nasi merah, ayam saus, dan sayur hijau.",
+    ing: ["2 porsi nasi merah", "250 g ayam fillet, potong dadu", "100 g buncis", "Kol putih iris secukupnya", "2 siung bawang putih", "1 sdm kecap asin rendah garam & 1 sdt madu", "1 sdt wijen sangrai"],
+    steps: ["Tumis bawang putih, masukkan ayam hingga berubah warna.", "Tambahkan kecap asin dan madu, masak hingga saus mengental.", "Rebus atau kukus buncis dan kol sebentar agar tetap renyah.", "Sajikan nasi merah dengan ayam dan sayur, taburi wijen."] },
+  { id: "r6", name: "Salmon Panggang & Sayur", meal: "Makan malam", time: 25, serve: 1, kcal: 480, protein: 36, carb: 14, fat: 30,
+    img: U("1519708227418-c8fd9a32b7a2"), allergens: ["Makanan laut"],
+    desc: "Kaya omega-3, disajikan dengan sayuran tumis ringan.",
+    ing: ["150 g fillet salmon", "1 buah zukini & 1 wortel, serut panjang", "Segenggam bayam", "1 siung bawang putih", "1 sdt minyak zaitun", "Jeruk nipis, garam, lada"],
+    steps: ["Bumbui salmon dengan garam, lada, dan perasan jeruk nipis.", "Panggang salmon di teflon 4 menit sisi kulit, balik 3 menit.", "Tumis bawang putih, zukini, wortel, dan bayam sebentar.", "Sajikan salmon di atas sayur dengan irisan jeruk nipis."] },
+  { id: "r7", name: "Sup Sayur Bening", meal: "Makan malam", time: 30, serve: 3, kcal: 220, protein: 14, carb: 24, fat: 7,
+    img: U("1741796105489-33ea406ac1b7"), allergens: [],
+    desc: "Hangat dan ringan untuk menutup hari, rendah lemak.",
+    ing: ["150 g dada ayam, potong dadu", "2 wortel, potong", "2 batang seledri", "1/4 kol, potong", "2 siung bawang putih & 3 bawang merah", "1 liter air", "Garam, lada, daun peterseli"],
+    steps: ["Didihkan air bersama bawang putih dan bawang merah yang sudah digeprek.", "Masukkan ayam, masak hingga matang dan kaldu keluar.", "Tambahkan wortel, lalu kol dan seledri, masak hingga empuk.", "Bumbui garam dan lada, sajikan dengan peterseli."] },
+];
+const MEALS = ["Semua", "Sarapan", "Makan siang", "Makan malam"];
+function mealNow() { const h = new Date().getHours(); return h < 10 ? "Sarapan" : h < 16 ? "Makan siang" : "Makan malam"; }

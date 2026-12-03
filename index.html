@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SMOOFIT – Healthy Lifestyle App</title>
+  <meta name="theme-color" content="#173f2f" />
+  <link rel="icon" href="logo smoofit.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Poppins:wght@700;800&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ SPLASH ============ -->
+  <section id="screen-splash" class="screen splash">
+    <div class="splash-inner">
+      <img src="logo smoofit.png" alt="Logo SmooFit" class="splash-logo" />
+      <h1 class="splash-name">SmooFit</h1>
+    </div>
+  </section>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="screen-auth" class="screen auth" hidden>
+    <div class="auth-card">
+      <button type="button" class="auth-back" id="authBack"><span>←</span> Back</button>
+      <div class="auth-photo-top"><img src="login-hero.jpg" alt="Smoothie SmooFit" /></div>
+      <form class="auth-form" id="loginForm" novalidate>
+        <h1 id="authTitle">Let’s Connect With Us!</h1>
+        <div class="field" id="nameField" hidden>
+          <input type="text" id="regName" placeholder="Full Name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <input type="email" id="loginEmail" placeholder="Email Address" autocomplete="email" />
+        </div>
+        <div class="field password">
+          <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password" />
+          <button type="button" class="eye" id="togglePass" aria-label="Show password"></button>
+        </div>
+        <p class="form-error" id="loginError"></p>
+        <button type="button" class="forgot" id="forgotBtn">Forgot password?</button>
+        <button type="submit" class="btn-auth btn-auth-dark" id="authSubmit">LOGIN</button>
+        <div class="divider"><span>OR</span></div>
+        <button type="button" class="btn-auth btn-auth-outline social" data-social="Google">CONTINUE WITH GOOGLE</button>
+        <button type="button" class="btn-auth btn-auth-outline social" data-social="Apple">CONTINUE WITH APPLE</button>
+        <p class="switch-auth"><span id="switchText">Don’t have an account?</span> <button type="button" class="signup-link" id="switchAuth">Sign up</button></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ ONBOARDING ============ -->
+  <section id="screen-onboarding" class="screen onboarding" hidden>
+    <div class="ob-card">
+      <header class="ob-head">
+        <span class="wordmark">SMOOFIT</span>
+        <span class="ob-step" id="obStepText">Langkah 1 dari 3</span>
+      </header>
+      <div class="ob-progress"><i></i><i></i><i></i></div>
+
+      <!-- Step 1 -->
+      <div class="ob-panel" data-step="1">
+        <h1>Kenalan dulu, yuk.</h1>
+        <p class="muted">Isi nama dan data tubuhmu. IMT akan dihitung otomatis saat kamu mengetik.</p>
+        <label class="lbl" for="obName">Nama lengkap</label>
+        <input class="input" id="obName" placeholder="Nama panggilan atau nama lengkap" />
+        <div class="two">
+          <div>
+            <label class="lbl" for="obWeight">Berat badan (kg)</label>
+            <input class="input" id="obWeight" type="number" inputmode="decimal" placeholder="Contoh: 58" />
+          </div>
+          <div>
+            <label class="lbl" for="obHeight">Tinggi badan (cm)</label>
+            <input class="input" id="obHeight" type="number" inputmode="decimal" placeholder="Contoh: 165" />
+          </div>
+        </div>
+        <div class="bmi-card">
+          <p>Indeks Massa Tubuh (IMT)</p>
+          <strong id="bmiValue">—</strong>
+          <span id="bmiCat">Belum dihitung</span>
+          <div class="bmi-scale"><i id="bmiDot"></i></div>
+        </div>
+        <p class="note">IMT = berat (kg) ÷ tinggi (m)². Kategori ini adalah acuan umum orang dewasa, bukan diagnosis dan tidak berlaku untuk anak atau kehamilan.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="ob-panel" data-step="2" hidden>
+        <h1>Adakah alergi makanan?</h1>
+        <p class="muted">Bantu kami mengenali makanan yang perlu kamu hindari.</p>
+        <p class="muted small-gap">Boleh pilih lebih dari satu, atau pilih “Tidak ada alergi”.</p>
+        <div class="opt-list" id="allergyList"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="ob-panel" data-step="3" hidden>
+        <h1>Riwayat kesehatanmu</h1>
+        <p class="muted">Pilih kondisi yang pernah atau sedang kamu alami.</p>
+        <p class="muted small-gap">Boleh pilih lebih dari satu, atau pilih “Tidak ada riwayat penyakit”.</p>
+        <div class="opt-list" id="conditionList"></div>
+      </div>
+
+      <p class="form-error" id="obError"></p>
+      <footer class="ob-foot">
+        <button class="btn btn-outline" id="obBack">Kembali</button>
+        <button class="btn btn-dark grow" id="obNext">Lanjutkan →</button>
+      </footer>
+      <p class="note center">Data hanya tersimpan di perangkat ini (demo).<br />Kamu bisa mengubahnya melalui Profil kesehatan.</p>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="screen-app" class="screen app" hidden>
+    <aside class="sidebar">
+      <div class="side-brand"><img src="logo smoofit.png" alt="" /><span>SMOOFIT</span></div>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-user" data-go="profile">
+        <div class="avatar" id="sideAvatar">D</div>
+        <div><b id="sideName">-</b><small>SMOOFIT Member</small></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="appbar">
+        <img src="logo smoofit.png" alt="SMOOFIT" class="appbar-logo" />
+        <h2 class="appbar-title" id="appbarTitle">Beranda</h2>
+        <div class="appbar-actions">
+          <button class="icon-btn" id="cartBtn" aria-label="Keranjang"><span data-icon="cart"></span><b class="badge" id="cartBadge" hidden>0</b></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page" id="page-home"></div>
+        <div class="page" id="page-tracker" hidden></div>
+        <div class="page" id="page-shop" hidden></div>
+        <div class="page" id="page-recipes" hidden></div>
+        <div class="page" id="page-profile" hidden></div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav"></nav>
+  </section>
+
+  <!-- Drawer keranjang -->
+  <div class="overlay" id="cartOverlay" hidden>
+    <aside class="drawer">
+      <header class="drawer-head"><h3>Keranjang</h3><button class="icon-btn" data-close="cartOverlay" aria-label="Tutup">✕</button></header>
+      <div class="drawer-body" id="cartBody"></div>
+      <footer class="drawer-foot" id="cartFoot"></footer>
+    </aside>
+  </div>
+
+  <!-- Modal produk -->
+  <div class="overlay center" id="productOverlay" hidden>
+    <div class="modal" id="productModal"></div>
+  </div>
+
+  <!-- Modal resep -->
+  <div class="overlay center" id="recipeOverlay" hidden>
+    <div class="modal modal-wide" id="recipeModal"></div>
+  </div>
+
+  <!-- Modal pindai -->
+  <div class="overlay center" id="scanOverlay" hidden>
+    <div class="modal" id="scanModal"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="recipes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
